@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open the Box · Ankorstore</title>
+  <link rel="stylesheet" href="ankorstore.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #FBF8F3; font-family: 'Poppins', sans-serif; }
+    #root { width: 100vw; height: 100vh; }
+
+    @keyframes confetti-fly {
+      0%   { transform: translate(-50%, -50%) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--rot)); opacity: 0; }
+    }
+    @keyframes drop-glow    { 0% { transform: scale(0.6); opacity: 0; } 40% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 0.8; } }
+    @keyframes drop-pop     { 0% { transform: scale(0); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+    @keyframes drop-sparkle { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+    @keyframes xp-float     { 0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0; } 30% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; } 100% { transform: translate(-50%, -150%) scale(1); opacity: 0; } }
+    @keyframes fade-in      { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slide-up     { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    @keyframes pop          { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+
+  <script type="text/babel" src="brand-data.jsx"></script>
+  <script type="text/babel" src="product-mock.jsx"></script>
+  <script type="text/babel" src="drop-shared.jsx"></script>
+  <script type="text/babel" src="drop-intro.jsx"></script>
+  <script type="text/babel" src="drop-swipe.jsx"></script>
+  <script type="text/babel" src="drop-recap.jsx"></script>
+  <script type="text/babel" src="drop-flow.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>

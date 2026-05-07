@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Ankorstore — Home with The Drop</title>
+  <link rel="stylesheet" href="ankorstore.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14060A;
+      --paper: #FBF8F3;
+      --lime: #FDB581;
+      --line: #E6E6E6;
+      --muted: #666;
+      --green: #557566;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Poppins, sans-serif; color: var(--ink); background: #fff; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Top bar */
+    .topbar { display: flex; align-items: center; gap: 32px; padding: 18px 40px 12px; }
+    .logo { font-family: Poppins; font-weight: 700; font-size: 26px; letter-spacing: -0.04em; }
+    .search { flex: 1; max-width: 720px; height: 44px; background: #F5F5F5; border-radius: 8px; display: flex; align-items: center; padding: 0 14px; gap: 10px; color: #999; font-size: 14px; }
+    .topbar .actions { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+    .plus-pill { background: var(--lime); color: var(--ink); font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 4px; }
+    .icon-btn { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); position: relative; }
+    .icon-btn .dot { position: absolute; top: -2px; right: -4px; background: var(--lime); color: var(--ink); font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 999px; }
+
+    /* Nav */
+    .nav { display: flex; gap: 28px; padding: 0 40px 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .nav a { padding: 6px 0; color: var(--ink); }
+    .nav a.active { font-weight: 600; }
+
+    /* Welcome */
+    .welcome { padding: 28px 40px 12px; }
+    .welcome h1 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
+
+    /* Section heading */
+    .section-h { padding: 28px 40px 12px; display: flex; align-items: end; justify-content: space-between; }
+    .section-h h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .section-h .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .section-h a.see-all { color: var(--ink); font-weight: 500; font-size: 13px; border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+
+    /* "Offer & discovery" — large image cards */
+    .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 40px; }
+    .offer { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform 200ms, box-shadow 200ms; display: flex; flex-direction: column; }
+    .offer:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+    .offer .img { aspect-ratio: 16/7; background: #F4EBDD center/cover no-repeat; }
+    .offer .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 16px; }
+    .offer .row .body { min-width: 0; }
+    .offer .row .t { font-weight: 600; font-size: 15px; color: var(--ink); letter-spacing: -0.01em; }
+    .offer .row .s { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .offer .pill-new { background: #E8E5FF; color: #4A3AE8; font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 8px; flex: none; }
+    .offer .pill-time { background: #F2691E; color: #fff; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; flex: none; white-space: nowrap; }
+
+    /* "Where you left off" — compact rows */
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 40px; }
+    .tile { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform 200ms, box-shadow 200ms; display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; }
+    .tile:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+    .tile .img { width: 56px; height: 56px; aspect-ratio: auto; background: #F4EBDD center/cover no-repeat; border-radius: 8px; flex: none; }
+    .tile .meta { flex: 1; min-width: 0; padding: 0; }
+    .tile .cat { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #999; text-transform: uppercase; margin-bottom: 4px; }
+    .tile .name { font-weight: 600; font-size: 16px; color: var(--ink); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tile .badge { background: #FBE8D8; color: #14060A; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; }
+    .tile .chev { color: #999; flex: none; font-size: 22px; line-height: 1; }
+
+    /* Section background variants */
+    .section-cream { background: #FBF8F3; padding-bottom: 32px; }
+    .section-cream .section-h { padding-top: 36px; }
+
+    /* DROP HERO */
+    .drop-hero { margin: 32px 40px 0; background: #385762; border-radius: 20px; padding: 0; overflow: hidden; position: relative; color: var(--paper); }
+    .drop-hero .grid { display: grid; grid-template-columns: 1.2fr 1fr; min-height: 420px; }
+    .drop-hero .content { padding: 40px 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .drop-hero .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lime); }
+    .drop-hero .eyebrow .pulse { width: 8px; height: 8px; background: var(--lime); border-radius: 50%; box-shadow: 0 0 0 0 rgba(253,181,129,0.6); animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(253,181,129,0.6); } 70% { box-shadow: 0 0 0 12px rgba(211,253,81,0); } 100% { box-shadow: 0 0 0 0 rgba(211,253,81,0); } }
+    .drop-hero h2 { color: var(--paper); }
+    .drop-hero h2.headline { font-size: 56px; font-weight: 600; letter-spacing: -0.03em; line-height: 0.98; margin: 0; color: var(--paper); }
+    .drop-hero h2.headline em { font-style: italic; font-weight: 500; color: #FDB581; }
+    .drop-hero .subline { color: #FBF8F3; font-size: 15px; max-width: 420px; margin: 14px 0 0; line-height: 1.5; }
+    .drop-hero .meta-row { display: flex; align-items: center; gap: 24px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: rgba(251,248,243,0.55); text-transform: uppercase; }
+    .drop-hero .meta-row .dot { width: 4px; height: 4px; background: rgba(251,248,243,0.4); border-radius: 50%; }
+    .drop-hero .cta-row { display: flex; align-items: center; gap: 14px; }
+    .drop-hero .cta { background: #fff; color: #385762; border: 0; padding: 16px 32px; border-radius: 999px; font-weight: 700; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; transition: transform 200ms; font-family: Poppins; }
+    .drop-hero .cta:hover { transform: scale(1.02); }
+    /* lid lift on CTA hover */
+    .drop-hero .cta:hover ~ * .gift-lid,
+    .visual:has(.cta:hover) .gift-lid { transform: translateY(-22px) rotate(-2deg); }
+    .gift-lid { transition: transform 380ms cubic-bezier(0.34,1.56,0.64,1); transform-origin: center; transform-box: fill-box; }
+    .box-wrap:hover .gift-lid { transform: translateY(-22px) rotate(-2deg); }
+    .box-wrap:hover .lid-glow { opacity: 1; }
+    .lid-glow { opacity: 0; transition: opacity 300ms; }
+    .drop-hero .secondary { font-size: 13px; color: rgba(251,248,243,0.6); }
+
+    .drop-hero .visual { position: relative; background: linear-gradient(135deg, #2a4450 0%, #1e3540 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .drop-hero .visual::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 60% 50%, rgba(211,253,81,0.18) 0%, transparent 60%); }
+    .drop-hero .box-wrap { position: relative; width: 320px; height: 320px; cursor: pointer; }
+    /* floating brand chips around the box */
+    .brand-chip { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: var(--ink); border: 2px solid #fff; }
+    .brand-chip { font-family: Poppins, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: -0.02em; }
+    .brand-chip svg { width: 60%; height: 60%; }
+    .brand-chip.c1 { top: 10%; left: -4%; background: #FFD93D; animation: float 4s ease-in-out infinite; }
+    .brand-chip.c2 { top: 4%; right: 4%; background: #5C7A4A; color: #fff; animation: float 4.2s ease-in-out infinite 0.4s; }
+    .brand-chip.c3 { bottom: 12%; left: 2%; background: #1A2A4A; color: #fff; animation: float 3.8s ease-in-out infinite 0.8s; }
+    .brand-chip.c4 { bottom: 4%; right: -4%; background: #F4EBDD; color: #14060A; animation: float 4.4s ease-in-out infinite 0.2s; }
+    .brand-chip.c5 { top: 48%; right: -8%; background: #DE043C; color: #fff; animation: float 4s ease-in-out infinite 0.6s; }
+    .brand-chip.c6 { bottom: 36%; left: -10%; background: #F2A03F; color: #fff; animation: float 4.6s ease-in-out infinite 1.2s; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    /* Stats strip in hero */
+    .drop-stats { display: flex; gap: 32px; padding-top: 12px; }
+    .drop-stats .stat .v { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: var(--paper); font-family: Poppins; }
+    .drop-stats .stat .l { font-size: 11px; color: rgba(251,248,243,0.55); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; font-family: 'Space Mono', monospace; }
+
+    /* OLD offer cards — unused, kept for compatibility */
+    .offer-old .body { flex: 1; min-width: 0; }
+
+    /* Brand row (real images) */
+    .brand-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; padding: 0 40px; }
+    .brand-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 200ms, box-shadow 200ms; }
+    .brand-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+    .brand-card .ph { aspect-ratio: 1; background: #F4EBDD center/cover no-repeat; position: relative; }
+    .brand-card .ph .save { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; background: rgba(255,255,255,0.95); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .brand-card .info { padding: 10px 12px 12px; }
+    .brand-card .info .name { font-weight: 600; font-size: 13px; line-height: 1.25; }
+    .brand-card .info .loc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Drop hero — completed state (minimal banner) */
+    .drop-hero[data-state="completed"] { background: #385762; padding: 0; }
+    .drop-hero[data-state="completed"] .drop-state-active,
+    .drop-hero[data-state="progress"] .drop-state-active { display: none; }
+    .drop-hero .drop-state-completed,
+    .drop-hero .drop-state-progress { display: none; }
+    .drop-hero[data-state="completed"] .drop-state-completed { display: flex; }
+    .drop-hero[data-state="progress"] .drop-state-progress { display: flex; }
+    .drop-completed-mini { align-items: center; justify-content: space-between; gap: 24px; padding: 18px 28px; min-height: 0; flex-wrap: wrap; }
+    .drop-completed-mini .left { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
+    .drop-completed-mini .check { width: 36px; height: 36px; border-radius: 50%; background: #FDB581; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex: none; }
+    .drop-completed-mini .copy { min-width: 0; }
+    .drop-completed-mini .copy .t { font-size: 16px; font-weight: 600; color: var(--paper); letter-spacing: -0.01em; line-height: 1.2; }
+    .drop-completed-mini .copy .s { font-size: 13px; color: #FBF8F3; margin-top: 4px; line-height: 1.4; }
+    .drop-completed-mini .right { display: flex; align-items: center; gap: 8px; flex: none; }
+    .drop-completed-mini .cta-primary { background: var(--lime); color: var(--ink); border: 0; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: Poppins; }
+    .drop-completed-mini .cta-replay { background: transparent; color: var(--paper); border: 1px solid rgba(251,248,243,0.25); padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 13px; cursor: pointer; font-family: Poppins; }
+    .drop-completed-mini .dismiss { width: 32px; height: 32px; border-radius: 50%; background: transparent; border: 1px solid rgba(251,248,243,0.2); color: var(--paper); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+    .drop-completed-mini .dismiss:hover { background: rgba(251,248,243,0.08); }
+
+    /* Floating close button isn't needed — the swipe/recap header has its own ×. */
+    #drop-close { display: none; }
+
+    /* ================ RESPONSIVE ================ */
+    @media (max-width: 1024px) {
+      .topbar { gap: 18px; padding: 14px 24px 10px; }
+      .nav { gap: 22px; padding: 0 24px 12px; overflow-x: auto; white-space: nowrap; }
+      .nav a { flex: none; }
+      .welcome { padding: 22px 24px 8px; }
+      .welcome h1 { font-size: 26px; }
+      .section-h { padding: 22px 24px 10px; }
+      .offers, .tiles, .brand-row { padding: 0 24px; }
+      .drop-hero { margin: 22px 24px 0; }
+      .drop-hero .grid { grid-template-columns: 1fr; min-height: 0; }
+      .drop-hero .content { padding: 28px 28px 30px; }
+      .drop-hero h2.headline { font-size: 40px; }
+      .drop-hero .visual { display: none; }
+      .offers, .tiles { grid-template-columns: repeat(2, 1fr); }
+      .brand-row { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .topbar { gap: 12px; padding: 12px 16px 8px; }
+      .logo { font-size: 22px; }
+      .search { display: none; }
+      .topbar .actions { gap: 12px; margin-left: auto; }
+      .plus-pill { font-size: 10px; padding: 4px 8px; }
+      .nav { gap: 16px; padding: 0 16px 10px; font-size: 13px; }
+      .welcome { padding: 18px 16px 6px; }
+      .welcome h1 { font-size: 22px; }
+      .section-h { padding: 18px 16px 8px; }
+      .section-h h2 { font-size: 18px; }
+      .offers, .tiles, .brand-row { padding: 0 16px; gap: 12px; }
+      .offers, .tiles { grid-template-columns: 1fr; }
+      .brand-row { grid-template-columns: repeat(2, 1fr); }
+      .drop-hero { margin: 16px; border-radius: 16px; }
+      .drop-hero .content { padding: 22px 22px 24px; gap: 18px; }
+      .drop-hero h2.headline { font-size: 28px; }
+      .drop-hero .subline { font-size: 13px; }
+      .drop-hero .cta { padding: 12px 18px; font-size: 13px; }
+      .drop-hero .secondary { font-size: 12px; }
+      .drop-stats { gap: 18px; padding-top: 6px; }
+      .drop-stats .stat .v { font-size: 18px; }
+      .drop-completed-mini { padding: 14px 16px; }
+      .drop-completed-mini .copy .t { font-size: 14px; }
+      .drop-completed-mini .copy .s { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo">ankorstore</div>
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+    Search for brands or products
+  </div>
+  <div class="actions">
+    <span class="plus-pill">·PLUS <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg></span>
+    <span class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></span>
+    <span class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg></span>
+    <span class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="dot">3</span></span>
+    <span class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18l-2 13H5z"/><path d="M8 6V4a4 4 0 0 1 8 0v2"/></svg></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="active" href="#">New</a>
+  <a href="#">Home & Kitchen</a>
+  <a href="#">Food & Drinks</a>
+  <a href="#">Beauty & Wellness</a>
+  <a href="#">Fashion & Accessories</a>
+  <a href="#">Jewellery</a>
+  <a href="#">Baby & Kids</a>
+  <a href="#">Stationery & Hobbies</a>
+  <a href="#">Try me</a>
+  <a href="#">Summer 2026</a>
+</nav>
+
+<!-- WELCOME -->
+<div class="welcome">
+  <h1>Welcome back, Camille!</h1>
+</div>
+
+<!-- DROP HERO -->
+<section class="drop-hero" id="drop-hero">
+  <!-- ACTIVE STATE -->
+  <div class="grid drop-state-active">
+    <div class="content">
+      <div>
+        <h2 class="headline">10 new brands,<br/><em>just for you.</em></h2>
+        <p class="subline">Every Monday, we show you 10 new brands based on categories you love. Save the ones you like.</p>
+      </div>
+      <div>
+        <div class="cta-row">
+          <button class="cta" onclick="openDropInline()" onmouseenter="document.querySelector('.gift-lid').style.transform='translateY(-22px) rotate(-2deg)';document.querySelector('.lid-glow').style.opacity='1'" onmouseleave="document.querySelector('.gift-lid').style.transform='';document.querySelector('.lid-glow').style.opacity='0'">Open the box <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></button>
+          <span class="secondary">Closes Sunday · 7-week streak 🔥</span>
+        </div>
+        <div class="drop-stats">
+          <div class="stat"><div class="v">6</div><div class="l">Brands</div></div>
+          <div class="stat"><div class="v">1 min</div><div class="l">To explore</div></div>
+          <div class="stat"><div class="v">Weekly</div><div class="l">Fresh drop</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="box-wrap" onclick="openDropInline()" style="cursor:pointer">
+        <!-- floating chips: decorative discovery icons -->
+        <!-- chip 1: 4-point sparkle -->
+        <div class="brand-chip c1" title="Sparkle"><svg viewBox="0 0 40 40"><path d="M20 6 C 21 14, 26 19, 34 20 C 26 21, 21 26, 20 34 C 19 26, 14 21, 6 20 C 14 19, 19 14, 20 6 Z" fill="#14060A"/></svg></div>
+        <!-- chip 2: heart -->
+        <div class="brand-chip c2" title="Saved"><svg viewBox="0 0 40 40"><path d="M20 32 C 8 24, 4 18, 4 13 A 7 7 0 0 1 20 11 A 7 7 0 0 1 36 13 C 36 18, 32 24, 20 32 Z" fill="#fff"/></svg></div>
+        <!-- chip 3: diamond / gem -->
+        <div class="brand-chip c3" title="Gem"><svg viewBox="0 0 40 40"><path d="M10 14 L 20 6 L 30 14 L 20 34 Z M 10 14 L 30 14 M 20 6 L 20 14 M 14 14 L 20 34 M 26 14 L 20 34" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" fill-opacity="0.95"/></svg></div>
+        <!-- chip 4: star -->
+        <div class="brand-chip c4" title="Star"><svg viewBox="0 0 40 40"><path d="M20 5 L 24.5 15.5 L 36 16.8 L 27.2 24.4 L 30 35.5 L 20 29.5 L 10 35.5 L 12.8 24.4 L 4 16.8 L 15.5 15.5 Z" fill="#14060A"/></svg></div>
+        <!-- chip 5: lightning bolt -->
+        <div class="brand-chip c5" title="Drop"><svg viewBox="0 0 40 40"><path d="M22 4 L 8 22 L 18 22 L 16 36 L 32 16 L 22 16 Z" fill="#fff"/></svg></div>
+        <!-- chip 6: bloom flower -->
+        <div class="brand-chip c6" title="Bloom"><svg viewBox="0 0 40 40"><g fill="#5C7A4A"><circle cx="20" cy="10" r="5"/><circle cx="30" cy="20" r="5"/><circle cx="20" cy="30" r="5"/><circle cx="10" cy="20" r="5"/><circle cx="20" cy="20" r="4" fill="#FDB581"/></g></svg></div>
+
+        <!-- the gift box -->
+        <svg viewBox="0 0 320 320" style="width:100%;height:100%;overflow:visible">
+          <ellipse cx="160" cy="290" rx="110" ry="8" fill="#000" opacity="0.4"/>
+          <!-- glow -->
+          <circle cx="160" cy="160" r="100" fill="url(#glow)" opacity="0.6"/>
+          <defs>
+            <radialGradient id="glow"><stop offset="0%" stop-color="#FDB581" stop-opacity="0.5"/><stop offset="100%" stop-color="#FDB581" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- box body -->
+          <rect x="80" y="160" width="160" height="120" rx="6" fill="#FBF8F3"/>
+          <rect x="80" y="160" width="160" height="120" rx="6" fill="url(#bodyShade)"/>
+          <defs>
+            <linearGradient id="bodyShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.08"/></linearGradient>
+          </defs>
+          <!-- vertical ribbon -->
+          <rect x="148" y="160" width="24" height="120" fill="#FDB581"/>
+          <!-- glow inside box revealed when lid lifts -->
+          <ellipse class="lid-glow" cx="160" cy="160" rx="70" ry="10" fill="#FDB581" opacity="0"/>
+          <!-- lid (animated as a group) -->
+          <g class="gift-lid">
+            <rect x="74" y="140" width="172" height="28" rx="4" fill="#FBF8F3"/>
+            <rect x="74" y="140" width="172" height="6" fill="#000" opacity="0.06"/>
+            <rect x="148" y="140" width="24" height="28" fill="#FDB581"/>
+            <!-- bow -->
+            <ellipse cx="138" cy="138" rx="22" ry="14" fill="#FDB581"/>
+            <ellipse cx="182" cy="138" rx="22" ry="14" fill="#FDB581"/>
+            <ellipse cx="138" cy="138" rx="10" ry="6" fill="#E8955A" opacity="0.6"/>
+            <ellipse cx="182" cy="138" rx="10" ry="6" fill="#E8955A" opacity="0.6"/>
+            <rect x="155" y="130" width="10" height="14" rx="2" fill="#FDB581"/>
+            <rect x="155" y="130" width="10" height="14" rx="2" fill="#000" opacity="0.06"/>
+          </g>
+          <!-- sparkles -->
+          <path d="M 50 90 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 l 8 -3 z" fill="#FDB581"/>
+          <path d="M 280 110 l 2 5 l 5 2 l -5 2 l -2 5 l -2 -5 l -5 -2 l 5 -2 z" fill="#FDB581"/>
+          <path d="M 270 220 l 2 6 l 6 2 l -6 2 l -2 6 l -2 -6 l -6 -2 l 6 -2 z" fill="#FDB581" opacity="0.7"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- INLINE FLOW MOUNT (filled by React when CTA is clicked) -->
+  <div id="drop-inline" style="display:none; position:relative; z-index:5;">
+    <button id="drop-close" title="Close" onclick="closeDropInline()">×</button>
+    <div id="drop-mount"></div>
+  </div>
+
+  <!-- IN-PROGRESS STATE (minimal) -->
+  <div class="drop-state-progress drop-completed-mini">
+    <div class="left">
+      <div class="check" style="background:#FBF8F3;color:#14060A;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      </div>
+      <div class="copy">
+        <div class="t" id="progress-title">Keep going — 0 of 10 reviewed</div>
+        <div class="s" id="progress-sub">
+          <span style="display:inline-flex;align-items:center;gap:4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FBF8F3"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> <span id="progress-saved">0</span> saved</span>
+          ·
+          <span style="display:inline-flex;align-items:center;gap:4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FBF8F3" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg> <span id="progress-skipped">0</span> skipped</span>
+        </div>
+      </div>
+    </div>
+    <div class="right">
+      <button class="cta-primary" onclick="openDropInline()">Continue →</button>
+      <button class="dismiss" title="Hide" onclick="document.getElementById('drop-hero').style.display='none';">×</button>
+    </div>
+  </div>
+
+  <!-- COMPLETED STATE (minimal) -->
+  <div class="drop-state-completed drop-completed-mini">
+    <div class="left">
+      <div class="check">✓</div>
+      <div class="copy">
+        <div class="t" id="completed-title">Nice work — you reviewed all 10 brands.</div>
+        <div class="s">10 fresh, hand-picked brands will land in your selection next Monday — in 5 days.</div>
+      </div>
+    </div>
+    <div class="right">
+      <button class="cta-replay" onclick="localStorage.removeItem('ankor_drop_status'); location.reload();">Replay</button>
+      <button class="dismiss" title="Hide until next drop" onclick="document.getElementById('drop-hero').style.display='none';">×</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  // First, restore in-progress mini banner on reload
+  try {
+    const praw = localStorage.getItem('ankor_drop_progress');
+    if (praw) {
+      const p = JSON.parse(praw);
+      if (p && Array.isArray(p.decisions) && p.decisions.length > 0 && p.idx < (p.total || 10)) {
+        const saved = p.decisions.filter(d => d.choice === 'save').length;
+        const skipped = p.decisions.filter(d => d.choice === 'skip').length;
+        const total = p.total || 10;
+        document.getElementById('progress-title').textContent =
+          `Keep going — ${p.decisions.length} of ${total} reviewed`;
+        document.getElementById('progress-saved').textContent = saved;
+        document.getElementById('progress-skipped').textContent = skipped;
+        document.getElementById('drop-hero').setAttribute('data-state', 'progress');
+        return;
+      }
+    }
+  } catch {}
+
+  try {
+    const raw = localStorage.getItem('ankor_drop_status');
+    if (!raw) return;
+    const s = JSON.parse(raw);
+    if (!s.completed) return;
+    // Reset on every fresh page load so the gift-box journey is always the entry point.
+    // The banner only shows when arriving back from the recap within the same session.
+    if (!sessionStorage.getItem('ankor_drop_just_completed')) {
+      localStorage.removeItem('ankor_drop_status');
+      return;
+    }
+    sessionStorage.removeItem('ankor_drop_just_completed');
+    const hero = document.getElementById('drop-hero');
+    hero.setAttribute('data-state', 'completed');
+    const total = s.total || 6;
+    document.getElementById('completed-title').textContent = `Nice work — you reviewed all ${total} brands.`;
+  } catch(e) { console.warn('drop-status read failed', e); }
+})();
+</script>
+
+<!-- OFFER & DISCOVERY -->
+<div class="section-h">
+  <div>
+    <h2>Offer &amp; discovery</h2>
+  </div>
+</div>
+<div class="offers">
+  <div class="offer">
+    <div class="img" style="background-image:url('images/Fete%20des%20meres.png')"></div>
+    <div class="row">
+      <div class="body">
+        <div class="t">Mother’s day Boutique</div>
+        <div class="s">1200 brands</div>
+      </div>
+      <span class="pill-new">New</span>
+    </div>
+  </div>
+  <div class="offer">
+    <div class="img" style="background-image:url('images/Discovery.png')"></div>
+    <div class="row">
+      <div class="body">
+        <div class="t">Discovery selection of May</div>
+        <div class="s">-10% on first orders</div>
+      </div>
+      <span class="pill-time">28 days left</span>
+    </div>
+  </div>
+  <div class="offer">
+    <div class="img" style="background-image:url('images/Grocery.png')"></div>
+    <div class="row">
+      <div class="body">
+        <div class="t">Grocery selection</div>
+        <div class="s">1072 Brands</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHERE YOU LEFT OFF -->
+<div class="section-h">
+  <div>
+    <h2>Where you left off</h2>
+  </div>
+</div>
+<div class="tiles">
+  <div class="tile">
+    <div class="img" style="background-image:url('https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300&q=80')"></div>
+    <div class="meta"><div class="cat">Food &amp; Drinks</div><div class="name">Soft drinks</div></div>
+    <span class="chev">›</span>
+  </div>
+  <div class="tile">
+    <div class="img" style="background-image:url('https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=300&q=80')"></div>
+    <div class="meta"><div class="cat">Home &amp; Kitchen</div><div class="name">Linens <span class="badge">+12 new products</span></div></div>
+    <span class="chev">›</span>
+  </div>
+  <div class="tile">
+    <div class="img" style="background-image:url('https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=300&q=80')"></div>
+    <div class="meta"><div class="cat">Jewelry</div><div class="name">Brooches &amp; Pins <span class="badge">+1 new product</span></div></div>
+    <span class="chev">›</span>
+  </div>
+</div>
+
+<!-- TRENDING BRANDS -->
+<div class="section-cream" style="margin-top: 40px;">
+  <div class="section-h">
+    <div>
+      <h2>Trending in your categories</h2>
+      <div class="sub">Brands other shops like yours are saving this week</div>
+    </div>
+    <a href="#" class="see-all">See all</a>
+  </div>
+  <div class="brand-row">
+    <div class="brand-card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1607920591413-4ec007e70023?w=400&q=80')"><div class="save">♡</div></div><div class="info"><div class="name">Crazy Bastard Sauce</div><div class="loc">Berlin · Hot sauce</div></div></div>
+    <div class="brand-card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&q=80')"><div class="save">♡</div></div><div class="info"><div class="name">Ilanga-Nature</div><div class="loc">Belgium · Organic</div></div></div>
+    <div class="brand-card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1602874801007-aa31c2a8e640?w=400&q=80')"><div class="save">♡</div></div><div class="info"><div class="name">Maison Eclectic</div><div class="loc">Lyon · Candles</div></div></div>
+    <div class="brand-card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&q=80')"><div class="save">♡</div></div><div class="info"><div class="name">Atelier Verre</div><div class="loc">Marseille · Glassware</div></div></div>
+    <div class="brand-card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=400&q=80')"><div class="save">♡</div></div><div class="info"><div class="name">Papier & Encre</div><div class="loc">Amsterdam · Stationery</div></div></div>
+    <div class="brand-card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80')"><div class="save">♡</div></div><div class="info"><div class="name">Olea & Co</div><div class="loc">Tuscany · Olive oil</div></div></div>
+  </div>
+</div>
+
+<div class="footer-space"></div>
+
+<!-- ────── Inline Drop flow (React, mounted on demand) ────── -->
+<style>
+  /* When inline drop is active, expand the banner and hide its original content */
+  #drop-hero.inline-active { min-height: 0; background: #14060A !important; }
+  #drop-hero.inline-active #drop-inline,
+  #drop-hero.inline-active #drop-mount { background: #14060A; }
+  #drop-hero.inline-active #drop-inline { position: relative; inset: auto; }
+  #drop-hero.inline-active .drop-state-active { display: none !important; }
+  /* Required keyframes for the swipe components */
+  @keyframes confetti-fly {
+    0%   { transform: translate(-50%, -50%) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--rot)); opacity: 0; }
+  }
+  @keyframes drop-glow    { 0% { transform: scale(0.6); opacity: 0; } 40% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 0.8; } }
+  @keyframes drop-pop     { 0% { transform: scale(0); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+  @keyframes drop-sparkle { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+  @keyframes fade-in      { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-up     { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes pop          { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+
+<script type="text/babel" src="brand-data.jsx?v=19"></script>
+<script type="text/babel" src="product-mock.jsx?v=19"></script>
+<script type="text/babel" src="drop-shared.jsx?v=19"></script>
+<script type="text/babel" src="drop-intro.jsx?v=19"></script>
+<script type="text/babel" src="drop-swipe.jsx?v=19"></script>
+<script type="text/babel" src="drop-recap.jsx?v=19"></script>
+<script type="text/babel" src="drop-flow.jsx?v=19"></script>
+
+<script>
+  let _dropRoot = null;
+
+  function readProgress() {
+    try {
+      const raw = localStorage.getItem('ankor_drop_progress');
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+
+  function openDropInline() {
+    const hero = document.getElementById('drop-hero');
+    const inline = document.getElementById('drop-inline');
+    const mount = document.getElementById('drop-mount');
+    hero.classList.add('inline-active');
+    inline.style.display = 'block';
+    if (!_dropRoot) _dropRoot = ReactDOM.createRoot(mount);
+
+    // Resume from saved progress if any
+    const p = readProgress();
+    const initial = p && Array.isArray(p.decisions) && p.idx < (p.total || 999)
+      ? { idx: p.idx, decisions: p.decisions, confettiKey: 0 }
+      : undefined;
+
+    _dropRoot.render(React.createElement(window.DropFlow, {
+      variant: 'safe', onClose: closeDropInline, initialSwipeState: initial,
+    }));
+    hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function closeDropInline(progressInfo) {
+    const hero = document.getElementById('drop-hero');
+    const inline = document.getElementById('drop-inline');
+    if (_dropRoot) { _dropRoot.unmount(); _dropRoot = null; }
+    inline.style.display = 'none';
+    hero.classList.remove('inline-active');
+
+    // 1) Recap close → completed minimal banner
+    let justCompleted = false;
+    try { justCompleted = sessionStorage.getItem('ankor_drop_just_completed') === '1'; } catch {}
+    if (justCompleted) {
+      try { sessionStorage.removeItem('ankor_drop_just_completed'); } catch {}
+      try { localStorage.removeItem('ankor_drop_progress'); } catch {}
+      try {
+        const raw = localStorage.getItem('ankor_drop_status');
+        const s = raw ? JSON.parse(raw) : null;
+        const total = (s && s.total) || 10;
+        const titleEl = document.getElementById('completed-title');
+        if (titleEl) titleEl.textContent = `Nice work — you reviewed all ${total} brands.`;
+      } catch {}
+      hero.setAttribute('data-state', 'completed');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // 2) Mid-flow close with at least 1 decision → in-progress mini banner
+    const decisions = (progressInfo && progressInfo.decisions) || [];
+    const total = (progressInfo && progressInfo.total) || 10;
+    if (decisions.length > 0 && progressInfo.idx < total) {
+      try {
+        localStorage.setItem('ankor_drop_progress', JSON.stringify({
+          idx: progressInfo.idx, decisions, total,
+        }));
+      } catch {}
+      const saved = decisions.filter(d => d.choice === 'save').length;
+      const skipped = decisions.filter(d => d.choice === 'skip').length;
+      document.getElementById('progress-title').textContent =
+        `Keep going — ${decisions.length} of ${total} reviewed`;
+      document.getElementById('progress-saved').textContent = saved;
+      document.getElementById('progress-skipped').textContent = skipped;
+      hero.setAttribute('data-state', 'progress');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // 3) Closed with no progress → revert to original active banner
+    hero.removeAttribute('data-state');
+  }
+</script>
+
+</body>
+</html>

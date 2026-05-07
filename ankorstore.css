@@ -1,0 +1,318 @@
+/* ──────────────────────────────────────────────────────────────
+   Ankorstore Design System — Core Tokens
+   Source of truth: /design-system/tailwind.config.js +
+                    /design-system/src/styles/abstracts/colors.css
+   Font: Poppins (Google Fonts). Icons: Icomoon "Ankorstore2720".
+   ────────────────────────────────────────────────────────────── */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+@import url("https://cdn.icomoon.io/240834/Ankorstore2720/style.css?3ijo17");
+
+:root {
+  /* ── FONT FAMILIES ─────────────────────────────── */
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── TYPE WEIGHTS ──────────────────────────────── */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ── FOUNDATION COLORS ─────────────────────────── */
+  --c-primary: #14060A;            /* Ankor black */
+  --c-white: #FFFFFF;
+  --c-warm-white: #FBF8F3;         /* Signature warm paper */
+
+  /* Neutrals (Tailwind scale from tailwind.config.js) */
+  --c-neutral-100: #F9F9F9;
+  --c-neutral-200: #F0F0F0;
+  --c-neutral-300: #E6E6E6;
+  --c-neutral-400: #CCCCCC;
+  --c-neutral-500: #B3B3B3;
+  --c-neutral-600: #999999;
+  --c-neutral-700: #808080;
+  --c-neutral-800: #666666;
+  --c-neutral-900: #4D4D4D;
+  --c-disabled: rgba(20, 6, 10, 0.4);
+
+  /* ── SEMANTIC / FUNCTIONAL ─────────────────────── */
+  --c-error-100: #FEF0F0;
+  --c-error-300: #FDDDE3;
+  --c-error-500: #FE7F94;
+  --c-error-700: #DE043C;
+
+  --c-warning-100: #FEFAEB;
+  --c-warning-300: #FDEBD3;
+  --c-warning-500: #FDB581;
+  --c-warning-700: #CE4406;
+
+  --c-success-100: #F8FCE9;
+  --c-success-300: #ECFABD;
+  --c-success-500: #D5ED82;
+  --c-success-700: #557566;
+
+  --c-info-100: #F1F7FE;
+  --c-info-300: #D6E2FA;
+  --c-info-500: #8CB3FF;
+  --c-info-700: #0B00F4;           /* Pure Ankor blue */
+
+  --c-discount-100: #F7F1FD;
+  --c-discount-300: #E9D1FA;
+  --c-discount-500: #C670FF;
+  --c-discount-700: #8B0BE0;
+
+  /* ── ACCENT / BRAND ───────────────────────────── */
+  --c-accent: #517070;             /* Forest green */
+  --c-accent-alt: #D3FD51;         /* Electric lime */
+  --c-accent-700: #517070;
+
+  /* Warm palette (retailer-facing / lifestyle) */
+  --c-warm-100: #FAF2E5;
+  --c-warm-200: #F5E0C4;
+  --c-warm-800: #8B4D18;
+  --c-warm-900: #553011;
+
+  /* Cold palette (editorial / brand-facing) */
+  --c-cold-white: #F5F8F9;
+  --c-cold-100: #ECF2F4;
+  --c-cold-200: #DFE9EC;
+  --c-cold-400: #9EBCC7;
+  --c-cold-800: #385762;
+  --c-cold-900: #293F47;
+
+  /* Frozen (Ankorstore Pay / fintech surfaces) */
+  --c-frozen-50: #F5FEFF;
+  --c-frozen-100: #DDFDFF;
+  --c-frozen-300: #67E8F9;
+  --c-frozen-600: #1599BE;
+  --c-frozen-900: #004C73;
+
+  /* OrderPay (fintech) brand accent */
+  --c-op-primary: #00F1A9;
+  --c-op-accent: #85F0FC;
+
+  --c-ratings: #F4AF00;
+  --c-special-yellow: #EFBE11;
+  --c-gold: #DC8746;
+
+  /* ── SEMANTIC FG/BG ROLES ─────────────────────── */
+  --fg-1: var(--c-primary);
+  --fg-2: var(--c-neutral-800);
+  --fg-3: var(--c-neutral-700);
+  --fg-muted: var(--c-neutral-600);
+  --fg-disabled: var(--c-disabled);
+  --fg-inverse: var(--c-white);
+  --fg-link: var(--c-info-700);
+  --fg-danger: var(--c-error-700);
+
+  --bg-canvas: var(--c-white);
+  --bg-warm: var(--c-warm-white);
+  --bg-subtle: var(--c-neutral-100);
+  --bg-muted: var(--c-neutral-200);
+  --bg-inverse: var(--c-primary);
+
+  --border-subtle: var(--c-neutral-200);
+  --border-default: var(--c-neutral-300);
+  --border-strong: var(--c-neutral-500);
+
+  /* ── TYPE SCALE (matches tailwind) ────────────── */
+  --fs-xs: 0.75rem;      /* 12 / 16 */
+  --fs-sm: 0.875rem;     /* 14 / 20 */
+  --fs-base: 1rem;       /* 16 / 24 */
+  --fs-lg: 1.125rem;     /* 18 / 24 */
+  --fs-xl: 1.25rem;      /* 20 / 28 */
+  --fs-2xl: 1.5rem;      /* 24 / 32 */
+  --fs-3xl: 1.75rem;     /* 28 / 36 */
+  --fs-4xl: 2.25rem;     /* 36 / 44 */
+  --fs-5xl: 2.5rem;      /* 40 / 56 */
+  --fs-6xl: 3.75rem;     /* 60 / 60 */
+  --fs-7xl: 4.5rem;      /* 72 / 72 */
+
+  /* ── SPACING (matches tailwind) ───────────────── */
+  --sp-px: 1px;
+  --sp-0-5: 0.125rem;
+  --sp-1: 0.25rem;
+  --sp-1-5: 0.375rem;
+  --sp-2: 0.5rem;
+  --sp-2-5: 0.625rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-4-5: 1.25rem;
+  --sp-5: 1.5rem;
+  --sp-5-5: 1.75rem;
+  --sp-6: 2rem;
+  --sp-6-5: 2.5rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 5rem;
+
+  /* ── RADII (matches tailwind) ─────────────────── */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 32px;
+  --radius-2xl: 48px;
+  --radius-full: 9999px;
+
+  /* ── ELEVATION ────────────────────────────────── */
+  /* From Figma elevation system + rgba(0,0,0,0.05) + rgba(101,122,147,0.27) */
+  --shadow-xs: 0 1px 2px rgba(20, 6, 10, 0.04);
+  --shadow-sm: 0 1px 3px rgba(20, 6, 10, 0.05), 0 1px 2px rgba(20, 6, 10, 0.04);
+  --shadow-md: 0 4px 8px rgba(0, 14, 51, 0.05), 0 2px 4px rgba(20, 6, 10, 0.04);
+  --shadow-lg: 0 12px 24px rgba(101, 122, 147, 0.18), 0 4px 8px rgba(20, 6, 10, 0.04);
+  --shadow-xl: 0 24px 48px rgba(101, 122, 147, 0.27), 0 8px 16px rgba(20, 6, 10, 0.06);
+
+  /* ── MOTION ──────────────────────────────────── */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+}
+
+/* ── BASE ELEMENT STYLES ───────────────────────── */
+html, body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--fg-1);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-4xl);
+  line-height: 2.75rem;
+  letter-spacing: -0.01em;
+  color: var(--fg-1);
+}
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-3xl);
+  line-height: 2.25rem;
+  letter-spacing: -0.005em;
+  color: var(--fg-1);
+}
+h3, .h3 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-2xl);
+  line-height: 2rem;
+  color: var(--fg-1);
+}
+h4, .h4 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-xl);
+  line-height: 1.75rem;
+  color: var(--fg-1);
+}
+h5, .h5 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-lg);
+  line-height: 1.5rem;
+  color: var(--fg-1);
+}
+
+p, .p {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-base);
+  line-height: 1.5rem;
+  color: var(--fg-1);
+}
+
+small {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-sm);
+  line-height: 1.25rem;
+  color: var(--fg-2);
+}
+
+.caption {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-xs);
+  line-height: 1rem;
+  letter-spacing: 0.02em;
+  color: var(--fg-2);
+}
+
+code, .code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--c-neutral-100);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+  color: var(--fg-1);
+}
+
+/* ── FUNCTIONAL TEXT STYLES ─────────────────────
+   Named after the Figma text styles (1:1).
+   Body = regular (400). *-bold counterpart uses semibold (600). */
+.body {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-base);      /* 16 / 24 */
+  line-height: 1.5rem;
+}
+.body-bold {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-base);      /* 16 / 24 */
+  line-height: 1.5rem;
+}
+.small {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-sm);        /* 14 / 20 */
+  line-height: 1.25rem;
+}
+.small-bold {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);        /* 14 / 20 */
+  line-height: 1.25rem;
+}
+.label {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-xs);        /* 12 / 16 */
+  line-height: 1rem;
+}
+
+/* Display (marketing headlines) */
+.display-1 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-7xl);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--fg-1);
+}
+.display-2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-6xl);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--fg-1);
+}
+
+/* Links */
+a, .link {
+  color: var(--fg-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+a:hover, .link:hover { opacity: 0.8; }
